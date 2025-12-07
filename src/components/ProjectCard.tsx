@@ -10,7 +10,7 @@ interface ProjectCardProps {
   githubUrl?: string;
   highlights: string[];
   accuracy?: string;
-  color: 'primary' | 'accent' | 'gold' | 'ender';
+  color: 'primary' | 'accent' | 'gold' | 'ender' | 'secondary';
 }
 
 const ProjectCard = ({
@@ -32,6 +32,7 @@ const ProjectCard = ({
     accent: 'border-accent bg-accent/10 text-accent',
     gold: 'border-gold bg-gold/10 text-gold',
     ender: 'border-ender bg-ender/10 text-ender',
+    secondary: 'border-secondary bg-secondary/10 text-secondary-foreground',
   };
 
   const glowClasses = {
@@ -39,6 +40,7 @@ const ProjectCard = ({
     accent: 'glow-diamond',
     gold: 'glow-gold',
     ender: 'shadow-[0_0_30px_hsl(280,60%,45%,0.5)]',
+    secondary: 'shadow-[0_0_20px_hsl(30,50%,35%,0.4)]',
   };
 
   return (

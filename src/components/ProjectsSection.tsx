@@ -3,6 +3,9 @@ import bananaImg from '@/assets/project-banana.png';
 import voclogImg from '@/assets/project-voclog.png';
 import dppImg from '@/assets/project-dpp.png';
 import ragImg from '@/assets/project-rag.png';
+import dashboardImg from '@/assets/project-dashboard.png';
+import libraryImg from '@/assets/project-library.png';
+import wineImg from '@/assets/project-wine.png';
 
 const ProjectsSection = () => {
   const projects = [
@@ -73,6 +76,66 @@ const ProjectsSection = () => {
       accuracy: '2-3s Response',
       color: 'ender' as const,
     },
+    {
+      title: 'Wine Quality Prediction',
+      shortDesc: 'Machine learning model to predict wine quality ratings based on chemical properties.',
+      fullDesc: 'Developed a predictive ML model analyzing chemical composition of wines to classify quality ratings. Implemented feature engineering and model comparison for optimal accuracy.',
+      image: wineImg,
+      technologies: ['Python', 'Scikit-learn', 'Pandas', 'Matplotlib', 'ML'],
+      githubUrl: 'https://github.com/tishyachauhan/Data_Analysis',
+      highlights: [
+        'Feature analysis of chemical properties like acidity, sugar, alcohol content',
+        'Compared multiple ML algorithms for best performance',
+        'Data preprocessing and feature engineering pipeline',
+        'Visualizations for understanding wine quality correlations',
+      ],
+      color: 'secondary' as const,
+    },
+    {
+      title: 'Smoking Analysis Dashboard',
+      shortDesc: 'Interactive Tableau visualization analyzing smoking trends across demographics.',
+      fullDesc: 'Designed an interactive TABLEAU visualization to analyze smoking trends across demographics, enabling quick identification of patterns and correlations with faster insights generation.',
+      image: dashboardImg,
+      technologies: ['Tableau', 'Data Visualization', 'Analytics', 'Dashboard'],
+      githubUrl: 'https://l1nk.dev/iUhGr',
+      highlights: [
+        'Interactive demographic analysis with drill-down capabilities',
+        '~25% faster insights generation compared to manual analysis',
+        'Pattern identification across age groups, regions, and habits',
+        'Clean visual design for stakeholder presentations',
+      ],
+      color: 'accent' as const,
+    },
+    {
+      title: 'Student Performance Dashboard',
+      shortDesc: 'Power BI dashboard evaluating academic performance with key educational metrics.',
+      fullDesc: 'Built a data-driven POWER BI dashboard to evaluate academic performance, highlighting key metrics like scores, attendance, and subject-wise trends for educators.',
+      image: dashboardImg,
+      technologies: ['Power BI', 'Data Analytics', 'Education', 'Reporting'],
+      githubUrl: 'https://surli.cc/nbcfbm',
+      highlights: [
+        'Comprehensive academic performance tracking',
+        '~30% improvement in decision-making efficiency for educators',
+        'Subject-wise trend analysis and attendance correlation',
+        'Interactive filters for personalized insights',
+      ],
+      color: 'gold' as const,
+    },
+    {
+      title: 'Library Management System',
+      shortDesc: 'Normalized relational database in MySQL for managing books, members, and histories.',
+      fullDesc: 'Created a normalized relational database in MySQL for managing books, members, and issue histories, optimizing data retrieval and improving query performance.',
+      image: libraryImg,
+      technologies: ['MySQL', 'SQL', 'Database Design', 'Normalization'],
+      githubUrl: 'https://github.com/tishyachauhan/Library-Management-using-SQL',
+      highlights: [
+        'Normalized database schema following best practices',
+        '~30% improvement in query performance through advanced SQL joins',
+        'Complete CRUD operations for books, members, and transactions',
+        'Efficient indexing and relationship management',
+      ],
+      color: 'primary' as const,
+    },
   ];
 
   return (
@@ -88,12 +151,12 @@ const ProjectsSection = () => {
           <div className="w-32 h-1 bg-primary mx-auto mt-4" />
         </div>
 
-        <div className="grid md:grid-cols-2 gap-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {projects.map((project, index) => (
             <div
               key={project.title}
               className="animate-slide-up"
-              style={{ animationDelay: `${index * 0.1}s` }}
+              style={{ animationDelay: `${index * 0.05}s` }}
             >
               <ProjectCard {...project} />
             </div>
@@ -104,8 +167,8 @@ const ProjectsSection = () => {
         <div className="mt-12 text-center minecraft-block bg-card p-6 max-w-xl mx-auto">
           <p className="font-pixel text-lg text-gold mb-2">More Adventures</p>
           <p className="font-silkscreen text-xs text-muted-foreground mb-4">
-            Check out my other projects including Wine Quality Prediction, IBM Employee Attrition Model, 
-            Interactive Chatbot with Avatar, and various dashboards in Tableau & Power BI.
+            Check out my other projects including IBM Employee Attrition Model, 
+            Interactive Chatbot with Avatar, and Sales Analysis projects.
           </p>
           <a
             href="https://github.com/tishyachauhan"
