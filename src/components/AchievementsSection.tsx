@@ -1,4 +1,4 @@
-import { Award, Star, Trophy, Medal } from 'lucide-react';
+import { Award, Star, Trophy } from 'lucide-react';
 
 const AchievementsSection = () => {
   const achievements = [
@@ -23,13 +23,6 @@ const AchievementsSection = () => {
       description: 'Maintaining exceptional academic performance while balancing internships and extracurricular activities.',
       color: 'accent',
     },
-    {
-      icon: Medal,
-      title: '97%+ Model Accuracy',
-      subtitle: 'ML Engineering',
-      description: 'Achieved industry-standard accuracy in multiple ML pipelines including sentiment analysis and image classification.',
-      color: 'ender',
-    },
   ];
 
   return (
@@ -45,7 +38,7 @@ const AchievementsSection = () => {
           <div className="w-32 h-1 bg-gold mx-auto mt-4" />
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid sm:grid-cols-3 gap-6 max-w-4xl mx-auto">
           {achievements.map((achievement, index) => (
             <div
               key={achievement.title}

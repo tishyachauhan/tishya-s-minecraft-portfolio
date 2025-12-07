@@ -60,8 +60,8 @@ const SkillsSection = () => {
       skills: [
         { name: 'Natural Language Processing', level: 90, color: 'accent' as const },
         { name: 'LLM & RAG Systems', level: 85, color: 'accent' as const },
-        { name: 'Computer Vision', level: 80, color: 'accent' as const },
-        { name: 'Deep Learning', level: 85, color: 'accent' as const },
+        { name: 'Computer Vision', level: 50, color: 'accent' as const },
+        { name: 'Deep Learning', level: 50, color: 'accent' as const },
       ],
     },
     {
@@ -70,7 +70,7 @@ const SkillsSection = () => {
       skills: [
         { name: 'SQL (MySQL)', level: 90, color: 'gold' as const },
         { name: 'Tableau', level: 85, color: 'gold' as const },
-        { name: 'Power BI', level: 85, color: 'gold' as const },
+        { name: 'Power BI', level: 70, color: 'gold' as const },
         { name: 'Matplotlib/Seaborn', level: 80, color: 'gold' as const },
       ],
     },
@@ -79,15 +79,15 @@ const SkillsSection = () => {
       icon: '⚡',
       skills: [
         { name: 'FastAPI/REST APIs', level: 85, color: 'ender' as const },
-        { name: 'Zapier/n8n', level: 80, color: 'ender' as const },
-        { name: 'Postman', level: 85, color: 'ender' as const },
-        { name: 'AWS (EC2, S3, Lambda)', level: 70, color: 'ender' as const },
+        { name: 'Zapier', level: 65, color: 'ender' as const },
+        { name: 'n8n', level: 65, color: 'ender' as const },
+        { name: 'AWS (EC2, S3, Lambda)', level: 50, color: 'ender' as const },
       ],
     },
   ];
 
   const tools = [
-    'Git', 'VS Code', 'Jupyter Notebook', 'Excel', 'MS Word', 'PowerPoint',
+    'Git', 'VS Code', 'Jupyter Notebook', 'Postman', 'Excel', 'MS Word', 'PowerPoint',
     'ZenML', 'Pytest', 'Docker', 'Linux',
   ];
 
