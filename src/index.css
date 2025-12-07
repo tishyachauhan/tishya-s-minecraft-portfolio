@@ -1,0 +1,289 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=VT323&family=Silkscreen:wght@400;700&display=swap');
+
+@layer base {
+  :root {
+    /* Minecraft Color Palette */
+    --background: 220 20% 8%;
+    --foreground: 80 60% 85%;
+
+    --card: 220 15% 12%;
+    --card-foreground: 80 60% 85%;
+
+    --popover: 220 15% 10%;
+    --popover-foreground: 80 60% 85%;
+
+    /* Grass Green - Primary */
+    --primary: 100 60% 45%;
+    --primary-foreground: 220 20% 8%;
+
+    /* Dirt Brown - Secondary */
+    --secondary: 30 50% 35%;
+    --secondary-foreground: 80 60% 90%;
+
+    /* Stone Gray - Muted */
+    --muted: 220 10% 20%;
+    --muted-foreground: 220 10% 60%;
+
+    /* Diamond Blue - Accent */
+    --accent: 190 80% 55%;
+    --accent-foreground: 220 20% 8%;
+
+    /* Lava Orange - Destructive */
+    --destructive: 25 95% 55%;
+    --destructive-foreground: 220 20% 8%;
+
+    /* Gold - Success/Highlight */
+    --gold: 45 100% 50%;
+    --gold-foreground: 220 20% 8%;
+
+    /* Redstone - Warning */
+    --redstone: 0 70% 50%;
+    --redstone-foreground: 80 60% 90%;
+
+    /* Ender Purple */
+    --ender: 280 60% 45%;
+    --ender-foreground: 80 60% 90%;
+
+    --border: 220 10% 25%;
+    --input: 220 10% 25%;
+    --ring: 100 60% 45%;
+    --radius: 0px;
+
+    /* Custom Minecraft Gradients */
+    --gradient-sky: linear-gradient(180deg, hsl(200, 80%, 60%) 0%, hsl(200, 70%, 40%) 100%);
+    --gradient-dirt: linear-gradient(180deg, hsl(30, 50%, 35%) 0%, hsl(25, 45%, 25%) 100%);
+    --gradient-grass: linear-gradient(180deg, hsl(100, 60%, 45%) 0%, hsl(100, 50%, 30%) 100%);
+    --gradient-stone: linear-gradient(180deg, hsl(220, 10%, 35%) 0%, hsl(220, 10%, 20%) 100%);
+    --gradient-diamond: linear-gradient(135deg, hsl(190, 80%, 55%) 0%, hsl(200, 90%, 70%) 50%, hsl(190, 80%, 55%) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(45, 100%, 50%) 0%, hsl(40, 100%, 60%) 50%, hsl(45, 100%, 50%) 100%);
+    --gradient-lava: linear-gradient(180deg, hsl(25, 95%, 55%) 0%, hsl(15, 90%, 40%) 100%);
+
+    /* Shadows */
+    --shadow-block: 4px 4px 0px hsl(220, 20%, 5%);
+    --shadow-block-lg: 8px 8px 0px hsl(220, 20%, 5%);
+    --shadow-glow-green: 0 0 20px hsl(100, 60%, 45%, 0.5);
+    --shadow-glow-diamond: 0 0 30px hsl(190, 80%, 55%, 0.6);
+    --shadow-glow-gold: 0 0 25px hsl(45, 100%, 50%, 0.5);
+
+    --sidebar-background: 220 15% 10%;
+    --sidebar-foreground: 80 60% 85%;
+    --sidebar-primary: 100 60% 45%;
+    --sidebar-primary-foreground: 220 20% 8%;
+    --sidebar-accent: 190 80% 55%;
+    --sidebar-accent-foreground: 220 20% 8%;
+    --sidebar-border: 220 10% 25%;
+    --sidebar-ring: 100 60% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-pixel;
+    image-rendering: pixelated;
+  }
+
+  /* Pixel-perfect scrollbar */
+  ::-webkit-scrollbar {
+    width: 12px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary));
+    border: 2px solid hsl(var(--muted));
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--accent));
+  }
+}
+
+@layer components {
+  /* Minecraft Block Style */
+  .minecraft-block {
+    @apply relative;
+    box-shadow: var(--shadow-block);
+    border: 4px solid;
+    border-color: hsl(var(--border)) hsl(220, 20%, 5%) hsl(220, 20%, 5%) hsl(var(--border));
+    transition: all 0.2s ease;
+  }
+
+  .minecraft-block:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow-block-lg);
+  }
+
+  /* Floating Animation */
+  .float-animation {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  /* Block Break Animation */
+  .block-break {
+    animation: blockBreak 0.3s ease-out;
+  }
+
+  @keyframes blockBreak {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(0.9); opacity: 0.8; }
+  }
+
+  /* Pixelated Border */
+  .pixel-border {
+    border: 4px solid hsl(var(--border));
+    box-shadow: 
+      inset -4px -4px 0 0 hsl(220, 20%, 5%),
+      inset 4px 4px 0 0 hsl(var(--muted));
+  }
+
+  /* Minecraft Button Style */
+  .minecraft-btn {
+    @apply relative px-6 py-3 font-bold uppercase tracking-wider;
+    background: var(--gradient-stone);
+    border: 4px solid;
+    border-color: hsl(220, 10%, 50%) hsl(220, 10%, 15%) hsl(220, 10%, 15%) hsl(220, 10%, 50%);
+    box-shadow: var(--shadow-block);
+    transition: all 0.1s ease;
+  }
+
+  .minecraft-btn:hover {
+    background: var(--gradient-grass);
+    border-color: hsl(100, 50%, 60%) hsl(100, 50%, 25%) hsl(100, 50%, 25%) hsl(100, 50%, 60%);
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow-block-lg);
+  }
+
+  .minecraft-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: none;
+  }
+
+  /* Glow Effects */
+  .glow-green {
+    box-shadow: var(--shadow-glow-green);
+  }
+
+  .glow-diamond {
+    box-shadow: var(--shadow-glow-diamond);
+  }
+
+  .glow-gold {
+    box-shadow: var(--shadow-glow-gold);
+  }
+
+  /* Particle Effect Container */
+  .particles-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+  }
+
+  /* Mining Effect */
+  @keyframes mine {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-15deg); }
+    75% { transform: rotate(15deg); }
+  }
+
+  .mining {
+    animation: mine 0.3s ease-in-out infinite;
+  }
+
+  /* Text Glow */
+  .text-glow-green {
+    text-shadow: 0 0 10px hsl(100, 60%, 45%), 0 0 20px hsl(100, 60%, 45%, 0.5);
+  }
+
+  .text-glow-diamond {
+    text-shadow: 0 0 10px hsl(190, 80%, 55%), 0 0 20px hsl(190, 80%, 55%, 0.5);
+  }
+
+  .text-glow-gold {
+    text-shadow: 0 0 10px hsl(45, 100%, 50%), 0 0 20px hsl(45, 100%, 50%, 0.5);
+  }
+
+  /* Scanline Effect */
+  .scanlines::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.1) 2px,
+      rgba(0, 0, 0, 0.1) 4px
+    );
+    pointer-events: none;
+  }
+
+  /* Project Card Transform */
+  .project-card {
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .project-card:hover {
+    border-radius: 12px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  }
+
+  /* Typewriter effect */
+  .typewriter {
+    overflow: hidden;
+    border-right: 4px solid hsl(var(--primary));
+    white-space: nowrap;
+    animation: typing 3s steps(40, end), blink-caret 0.75s step-end infinite;
+  }
+
+  @keyframes typing {
+    from { width: 0; }
+    to { width: 100%; }
+  }
+
+  @keyframes blink-caret {
+    from, to { border-color: transparent; }
+    50% { border-color: hsl(var(--primary)); }
+  }
+}
+
+@layer utilities {
+  .font-pixel {
+    font-family: 'VT323', monospace;
+  }
+
+  .font-silkscreen {
+    font-family: 'Silkscreen', cursive;
+  }
+
+  /* Pixelated images */
+  .pixelated {
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+  }
+}
